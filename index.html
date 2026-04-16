@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Firdoos Cold Storage Private Limited</title>
+<meta name="description" content="Kashmir's most trusted cold storage. Serving apple growers across Srinagar and Shopian since 2018."/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Bebas+Neue&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+
+/* BULLETPROOF NAV FIX */
+#mobileNav { display: none !important; }
+#mobileNav.open { display: flex !important; }
+.nav-center > ul, .nav-center ul { display: none !important; }
+[class*="dropdown"], [class*="drop-"], [id*="dropdown"] { display: none !important; }
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #060810;
+  --surface: #0d1117;
+  --surface2: #111827;
+  --border: rgba(255,255,255,0.06);
+  --border2: rgba(255,255,255,0.1);
+  --text: #e8eaf0;
+  --muted: #6b7280;
+  --faint: #0d1016;
+  --blue: #38bdf8;
+  --blue-dim: rgba(56,189,248,0.08);
+  --blue-glow: rgba(56,189,248,0.25);
+  --red: #ef4444;
+  --red-dim: rgba(239,68,68,0.08);
+  --ease: cubic-bezier(0.16,1,0.3,1);
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Inter", "Helvetica Neue", sans-serif;
+  --font-stat: "Bebas Neue", sans-serif;
+}
+html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+body { background: var(--bg); color: var(--text); font-family: var(--font-body); font-size: 16px; line-height: 1.6; overflow-x: hidden; }
+a { color: inherit; text-decoration: none; }
+button { cursor: pointer; border: none; background: none; font: inherit; color: inherit; }
+
+/* ===== NAV ===== */
+#navbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  height: 68px;
+  display: flex; align-items: center;
+  padding: 0 56px;
+  transition: background 0.4s var(--ease), border-color 0.4s;
+  border-bottom: 1px solid transparent;
+}
+#navbar.scrolled {
+  background: rgba(6,8,16,0.96);
+  backdrop-filter: blur(20px);
+  border-bottom-color: var(--border);
+}
+.nav-logo { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.nav-logo svg { flex-shrink: 0; }
+.nav-logo-name { font-family: var(--font-stat); font-size: 17px; letter-spacing: 0.18em; color: #fff; line-height: 1.1; }
+.nav-logo-sub { font-size: 9px; color: var(--muted); letter-spacing: 0.04em; }
+.nav-links {
+  display: flex; align-items: center; gap: 34px;
+  position: absolute; left: 50%; transform: translateX(-50%);
+}
+.nav-links a { font-size: 12.5px; font-weight: 500; color: var(--muted); letter-spacing: 0.04em; transition: color 0.25s; white-space: nowrap; }
+.nav-links a:hover { color: #fff; }
+.nav-right { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+.nav-cta {
+  padding: 8px 20px; border-radius: 100px;
+  background: var(--blue); color: #000;
+  font-size: 12.5px; font-weight: 700; letter-spacing: 0.03em;
+  transition: all 0.3s var(--ease); white-space: nowrap;
+}
+.nav-cta:hover { transform: translateY(-1px); box-shadow: 0 4px 24px var(--blue-glow); }
+.nav-hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 6px; margin-left: 8px; }
+.nav-hamburger span { display: block; width: 20px; height: 1.5px; background: #fff; border-radius: 2px; transition: all 0.3s; }
+
+/* ===== MOBILE NAV ===== */
+#mobileNav {
+  display: none !important;
+  position: fixed; top: 68px; left: 0; right: 0; z-index: 999;
+  background: rgba(6,8,16,0.98); backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  flex-direction: column; padding: 12px 28px 20px;
+}
+#mobileNav.open { display: flex !important; }
+#mobileNav a { font-size: 15px; font-weight: 500; color: var(--text); padding: 11px 0; border-bottom: 1px solid rgba(255,255,255,0.04); }
+#mobileNav a:last-child { border-bottom: none; }
+
+/* ===== HERO ===== */
+#hero {
+  position: relative; height: 100vh; min-height: 680px;
+  display: flex; align-items: center; overflow: hidden;
+}
+#threeCanvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
+.hero-overlay {
+  position: absolute; inset: 0; z-index: 1;
+  background:
+    radial-gradient(ellipse 65% 55% at 58% 48%, rgba(56,189,248,0.055), transparent 70%),
+    linear-gradient(to bottom, transparent 50%, var(--bg) 100%);
+}
+.hero-content { position: relative; z-index: 2; padding: 0 56px; max-width: 740px; }
+.hero-pill {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 5px 15px; margin-bottom: 26px;
+  border: 1px solid rgba(56,189,248,0.22); border-radius: 100px;
+  background: rgba(56,189,248,0.05);
+  font-size: 10.5px; font-weight: 600; letter-spacing: 0.13em; text-transform: uppercase; color: var(--blue);
+  opacity: 0; transform: translateY(14px);
+}
+.pill-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--blue); animation: blink 2s infinite; }
+@keyframes blink { 0%,100% { opacity:1 } 50% { opacity:0.25 } }
+.hero-h1 {
+  font-family: var(--font-display);
+  font-size: clamp(54px, 8.5vw, 112px);
+  font-weight: 700; line-height: 0.93; color: #fff;
+  margin-bottom: 22px;
+  opacity: 0; transform: translateY(38px);
+}
+.hero-h1 em { font-style: italic; color: var(--blue); }
+.hero-urdu {
+  direction: rtl; text-align: right;
+  margin-bottom: 20px; margin-left: auto; max-width: 400px;
+  border-right: 2px solid rgba(56,189,248,0.3); padding-right: 14px;
+  opacity: 0; transform: translateY(14px);
+}
+.hero-urdu-main { font-family: var(--font-display); font-style: italic; font-size: 20px; color: var(--text); display: block; margin-bottom: 4px; }
+.hero-urdu-sub { font-size: 11px; color: var(--muted); direction: ltr; text-align: right; display: block; letter-spacing: 0.04em; }
+.hero-sub { font-size: 15px; color: var(--muted); line-height: 1.82; max-width: 440px; margin-bottom: 34px; opacity: 0; transform: translateY(14px); }
+.hero-btns { display: flex; gap: 12px; opacity: 0; transform: translateY(14px); }
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 12px 26px; border-radius: 100px;
+  background: var(--blue); color: #000;
+  font-size: 13px; font-weight: 700;
+  transition: all 0.3s var(--ease);
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 36px var(--blue-glow); }
+.btn-ghost {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 12px 26px; border-radius: 100px;
+  border: 1px solid var(--border2); color: var(--text);
+  font-size: 13px; font-weight: 500; transition: all 0.3s;
+}
+.btn-ghost:hover { border-color: var(--blue); color: var(--blue); }
+.hero-scroll {
+  position: absolute; bottom: 34px; left: 50%; transform: translateX(-50%);
+  z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 7px;
+  color: var(--muted); font-size: 9.5px; letter-spacing: 0.18em; text-transform: uppercase;
+  opacity: 0; transition: opacity 1s;
+}
+.scroll-line { width: 1px; height: 44px; background: linear-gradient(to bottom, var(--blue), transparent); animation: sp 2s ease-in-out infinite; }
+@keyframes sp { 0% { opacity:1; transform:scaleY(1) translateY(0) } 100% { opacity:0; transform:scaleY(0.3) translateY(12px) } }
+
+/* ===== STATS BAR ===== */
+.statsbar { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 52px 56px; }
+.statsbar-inner { max-width: 1160px; margin: 0 auto; display: grid; grid-template-columns: repeat(5, 1fr); }
+.stat { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 12px; border-right: 1px solid var(--border); }
+.stat:last-child { border-right: none; }
+.stat-top { display: flex; align-items: baseline; gap: 4px; }
+.stat-num { font-family: var(--font-stat); font-size: 46px; color: var(--blue); line-height: 1; }
+.stat-unit { font-family: var(--font-stat); font-size: 22px; color: var(--blue); }
+.stat-label { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 5px; }
+
+/* ===== LAYOUT ===== */
+.wrap { max-width: 1160px; margin: 0 auto; padding: 0 56px; }
+.section { padding: 112px 0; }
+.section-dark { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 112px 56px; }
+.section-dark .wrap { padding: 0; }
+.lbl { font-size: 10.5px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--blue); margin-bottom: 13px; }
+.h2 { font-family: var(--font-display); font-size: clamp(36px, 5vw, 62px); font-weight: 700; line-height: 1.04; color: #fff; margin-bottom: 15px; }
+.intro { font-size: 15px; color: var(--muted); line-height: 1.82; max-width: 480px; margin-bottom: 52px; }
+
+/* ===== ABOUT ===== */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+.body-p { font-size: 14.5px; color: var(--muted); line-height: 1.9; margin-bottom: 18px; }
+.pull-quote { padding: 20px 24px; border-left: 2px solid var(--blue); background: var(--blue-dim); border-radius: 0 12px 12px 0; margin: 26px 0; }
+.pull-quote-text { font-family: var(--font-display); font-style: italic; font-size: 18px; color: var(--text); line-height: 1.45; margin-bottom: 12px; }
+.urdu-block { direction: rtl; border-right: 1px solid rgba(56,189,248,0.2); padding-right: 12px; }
+.urdu-main { font-family: var(--font-display); font-style: italic; font-size: 15px; color: var(--muted); display: block; margin-bottom: 3px; }
+.urdu-tr { font-size: 10.5px; color: var(--faint); direction: ltr; text-align: right; display: block; }
+.chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 24px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border: 1px solid var(--border2); border-radius: 100px; font-size: 11.5px; color: var(--muted); }
+.chip-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--blue); flex-shrink: 0; }
+.info-card { background: var(--surface2); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; position: sticky; top: 84px; }
+.info-head { padding: 12px 20px; background: var(--blue-dim); border-bottom: 1px solid var(--border); }
+.info-head-txt { font-size: 9.5px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--blue); }
+.info-row { display: flex; justify-content: space-between; align-items: center; padding: 11px 20px; border-bottom: 1px solid rgba(255,255,255,0.04); gap: 10px; }
+.info-row:last-child { border-bottom: none; }
+.info-k { font-size: 10.5px; color: var(--muted); font-weight: 500; white-space: nowrap; }
+.info-v { font-size: 11.5px; color: var(--text); font-weight: 500; text-align: right; }
+.info-active { color: #4ade80; display: flex; align-items: center; gap: 5px; }
+.active-dot { width: 5px; height: 5px; border-radius: 50%; background: #4ade80; animation: blink 2s infinite; flex-shrink: 0; }
+
+/* ===== SERVICES ===== */
+.grid-3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+.svc-card {
+  background: var(--surface2); border: 1px solid var(--border); border-radius: 18px;
+  padding: 28px; display: flex; flex-direction: column; gap: 11px;
+  transition: all 0.4s var(--ease);
+}
+.svc-card:hover { border-color: rgba(56,189,248,0.28); transform: translateY(-4px); box-shadow: 0 18px 52px rgba(0,0,0,0.38), 0 0 32px rgba(56,189,248,0.06); }
+.svc-card-red:hover { border-color: rgba(239,68,68,0.3); box-shadow: 0 18px 52px rgba(0,0,0,0.38), 0 0 32px rgba(239,68,68,0.06); }
+.svc-num { font-family: var(--font-stat); font-size: 13px; letter-spacing: 0.1em; color: var(--blue); opacity: 0.5; }
+.svc-title { font-family: var(--font-display); font-size: 20px; font-weight: 700; color: #fff; line-height: 1.2; }
+.svc-desc { font-size: 13.5px; color: var(--muted); line-height: 1.74; }
+.svc-list { list-style: none; margin-top: auto; padding-top: 12px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 6px; }
+.svc-list li { font-size: 12px; color: var(--muted); padding-left: 13px; position: relative; }
+.svc-list li::before { content: ""; position: absolute; left: 0; top: 6px; width: 4px; height: 4px; border-radius: 50%; background: var(--blue); }
+
+/* ===== FACILITIES ===== */
+.fac-specs { display: flex; flex-direction: column; gap: 12px; }
+.fac-spec { display: flex; gap: 16px; align-items: flex-start; padding: 20px; background: var(--surface2); border: 1px solid var(--border); border-radius: 14px; transition: border-color 0.3s; }
+.fac-spec:hover { border-color: rgba(56,189,248,0.2); }
+.fac-spec-val { font-family: var(--font-stat); font-size: 22px; color: var(--blue); line-height: 1; }
+.fac-spec-label { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 2px; }
+.fac-spec-desc { font-size: 12.5px; color: var(--muted); line-height: 1.65; margin-top: 4px; }
+.fac-spec-icon { width: 32px; height: 32px; border-radius: 8px; background: var(--blue-dim); border: 1px solid rgba(56,189,248,0.15); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.fac-spec-icon svg { width: 15px; height: 15px; stroke: var(--blue); fill: none; stroke-width: 2; stroke-linecap: round; }
+.fac-items { display: flex; flex-direction: column; position: sticky; top: 84px; }
+.fac-item { display: flex; gap: 18px; align-items: flex-start; padding: 22px 0; border-bottom: 1px solid var(--border); }
+.fac-item:last-child { border-bottom: none; }
+.fac-num { font-family: var(--font-stat); font-size: 34px; color: var(--blue); opacity: 0.15; line-height: 1; width: 40px; flex-shrink: 0; }
+.fac-item-title { font-family: var(--font-display); font-size: 18px; font-weight: 700; color: #fff; margin-bottom: 5px; }
+.fac-item-desc { font-size: 13.5px; color: var(--muted); line-height: 1.74; }
+
+/* ===== WHY US ===== */
+.why-top { display: grid; grid-template-columns: 1.3fr 1fr; gap: 28px; margin-bottom: 40px; }
+.why-card { background: linear-gradient(135deg, rgba(56,189,248,0.065), rgba(56,189,248,0.015)); border: 1px solid rgba(56,189,248,0.14); border-radius: 20px; padding: 40px; }
+.why-card-title { font-family: var(--font-display); font-size: 26px; font-weight: 700; color: #fff; line-height: 1.25; margin-bottom: 14px; }
+.why-card-body { font-size: 14.5px; color: var(--muted); line-height: 1.84; margin-bottom: 20px; }
+.why-stats { background: var(--surface2); border: 1px solid var(--border); border-radius: 20px; overflow: hidden; }
+.wstat { display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--border); transition: background 0.25s; }
+.wstat:last-child { border-bottom: none; }
+.wstat:hover { background: var(--blue-dim); }
+.wstat-icon { width: 28px; height: 28px; border-radius: 7px; background: var(--blue-dim); border: 1px solid rgba(56,189,248,0.12); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.wstat-icon svg { width: 13px; height: 13px; stroke: var(--blue); fill: none; stroke-width: 2; stroke-linecap: round; }
+.wstat-val { font-size: 13px; font-weight: 600; color: #fff; margin-bottom: 1px; }
+.wstat-lbl { font-size: 10.5px; color: var(--muted); }
+.grid-4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; }
+.ben { background: var(--surface2); border: 1px solid var(--border); border-radius: 14px; padding: 20px; transition: all 0.3s var(--ease); }
+.ben:hover { border-color: rgba(56,189,248,0.22); transform: translateY(-3px); }
+.ben-icon { width: 30px; height: 30px; border-radius: 8px; background: var(--blue-dim); border: 1px solid rgba(56,189,248,0.12); display: flex; align-items: center; justify-content: center; margin-bottom: 10px; }
+.ben-icon svg { width: 14px; height: 14px; stroke: var(--blue); fill: none; stroke-width: 2; stroke-linecap: round; }
+.ben-title { font-family: var(--font-display); font-size: 16px; font-weight: 700; color: #fff; margin-bottom: 6px; }
+.ben-desc { font-size: 12.5px; color: var(--muted); line-height: 1.65; }
+
+/* ===== FOUNDERS ===== */
+.founders-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; margin-bottom: 40px; }
+.founder-card { background: var(--surface2); border: 1px solid var(--border); border-radius: 20px; padding: 30px; transition: all 0.4s var(--ease); }
+.founder-card:hover { border-color: rgba(56,189,248,0.22); transform: translateY(-4px); box-shadow: 0 20px 56px rgba(0,0,0,0.38); }
+.founder-av { width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: var(--font-stat); font-size: 18px; letter-spacing: 0.04em; margin-bottom: 18px; }
+.av-a { background: var(--blue-dim); border: 1.5px solid rgba(56,189,248,0.28); color: var(--blue); }
+.av-b { background: rgba(99,102,241,0.08); border: 1.5px solid rgba(99,102,241,0.28); color: #818cf8; }
+.av-c { background: var(--red-dim); border: 1.5px solid rgba(239,68,68,0.28); color: var(--red); }
+.founder-name { font-family: var(--font-display); font-size: 22px; font-weight: 700; color: #fff; line-height: 1.1; margin-bottom: 4px; }
+.founder-role { font-size: 9.5px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--blue); margin-bottom: 12px; }
+.founder-divider { width: 24px; height: 1px; background: var(--border); margin-bottom: 12px; }
+.founder-bio { font-size: 13px; color: var(--muted); line-height: 1.78; }
+.founder-badge { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border: 1px solid var(--border); border-radius: 100px; font-size: 10.5px; color: var(--muted); margin-top: 16px; }
+.quote-block { max-width: 780px; margin: 0 auto; text-align: center; padding: 50px 40px; background: linear-gradient(135deg, rgba(56,189,248,0.035), rgba(239,68,68,0.035)); border: 1px solid var(--border); border-radius: 20px; }
+.quote-text { font-family: var(--font-display); font-style: italic; font-size: clamp(18px, 2.6vw, 26px); color: #fff; line-height: 1.52; margin-bottom: 14px; }
+.quote-attr { font-size: 10.5px; color: var(--muted); letter-spacing: 0.06em; margin-bottom: 16px; }
+.quote-urdu { display: inline-block; direction: rtl; text-align: right; border-right: 2px solid rgba(56,189,248,0.18); padding-right: 12px; }
+
+/* ===== LOCATIONS ===== */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.loc-card { background: var(--surface2); border: 1px solid var(--border); border-radius: 20px; overflow: hidden; transition: all 0.4s var(--ease); }
+.loc-card:hover { border-color: rgba(56,189,248,0.22); transform: translateY(-3px); box-shadow: 0 18px 52px rgba(0,0,0,0.36); }
+.loc-head { padding: 26px 28px; border-bottom: 1px solid var(--border); }
+.loc-badge { display: inline-flex; align-items: center; gap: 6px; font-size: 9.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--blue); margin-bottom: 8px; }
+.loc-badge-red { color: var(--red); }
+.loc-badge-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--blue); animation: blink 2s infinite; flex-shrink: 0; }
+.loc-badge-dot-red { background: var(--red); }
+.loc-city { font-family: var(--font-display); font-size: 40px; font-weight: 700; color: #fff; line-height: 1; }
+.loc-region { font-size: 12px; color: var(--muted); margin-top: 3px; }
+.loc-body { padding: 18px 28px; display: flex; flex-direction: column; gap: 13px; }
+.loc-row { display: flex; gap: 10px; align-items: flex-start; }
+.loc-row-icon { width: 16px; height: 16px; flex-shrink: 0; margin-top: 1px; }
+.loc-row-icon svg { width: 14px; height: 14px; stroke: var(--blue); fill: none; stroke-width: 2; stroke-linecap: round; }
+.loc-row-text { font-size: 13px; color: var(--muted); line-height: 1.55; }
+.loc-row-text a { color: var(--muted); display: block; }
+.loc-row-text a:hover { color: var(--blue); }
+.loc-map-btn { display: inline-flex; align-items: center; gap: 6px; margin: 2px 28px 22px; padding: 7px 16px; border: 1px solid rgba(56,189,248,0.18); border-radius: 100px; font-size: 11.5px; font-weight: 600; color: var(--blue); background: var(--blue-dim); transition: background 0.25s; }
+.loc-map-btn:hover { background: rgba(56,189,248,0.15); }
+.loc-map-btn svg { width: 11px; height: 11px; stroke: var(--blue); fill: none; stroke-width: 2; stroke-linecap: round; }
+
+/* ===== CONTACT ===== */
+.contact-grid { display: grid; grid-template-columns: 1fr 1.35fr; gap: 80px; align-items: start; }
+.c-methods { display: flex; flex-direction: column; gap: 11px; margin-top: 32px; }
+.c-method { display: flex; align-items: center; gap: 12px; padding: 12px 16px; background: var(--surface2); border: 1px solid var(--border); border-radius: 12px; transition: border-color 0.25s; }
+.c-method:hover { border-color: rgba(56,189,248,0.18); }
+.c-method-icon { width: 34px; height: 34px; border-radius: 9px; background: var(--blue-dim); border: 1px solid rgba(56,189,248,0.13); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.c-method-icon svg { width: 14px; height: 14px; stroke: var(--blue); fill: none; stroke-width: 2; stroke-linecap: round; }
+.c-method-lbl { font-size: 9.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; }
+.c-method-val { font-size: 13.5px; font-weight: 600; color: #fff; }
+.form-wrap { background: var(--surface2); border: 1px solid var(--border); border-radius: 20px; padding: 34px; }
+.fg { display: flex; flex-direction: column; gap: 6px; margin-bottom: 15px; }
+.fg label { font-size: 10.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.fg input, .fg select, .fg textarea {
+  background: var(--surface); border: 1px solid var(--border2); border-radius: 9px;
+  padding: 10px 13px; font-size: 13.5px; color: var(--text);
+  outline: none; transition: all 0.25s; font-family: var(--font-body); width: 100%;
+}
+.fg input::placeholder, .fg textarea::placeholder { color: var(--faint); }
+.fg input:focus, .fg select:focus, .fg textarea:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(56,189,248,0.09); }
+.fg select { cursor: pointer; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 13px center; padding-right: 32px; }
+.fg textarea { resize: vertical; min-height: 92px; }
+.form-btn { width: 100%; padding: 12px; border-radius: 100px; background: var(--blue); color: #000; font-size: 13.5px; font-weight: 700; letter-spacing: 0.02em; transition: all 0.3s var(--ease); }
+.form-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 36px var(--blue-glow); }
+
+/* ===== FOOTER ===== */
+footer { background: var(--surface); border-top: 1px solid var(--border); padding: 64px 56px 32px; }
+.footer-inner { max-width: 1160px; margin: 0 auto; }
+.footer-top { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.1fr; gap: 46px; padding-bottom: 46px; border-bottom: 1px solid var(--border); }
+.footer-logo-name { font-family: var(--font-stat); font-size: 16px; letter-spacing: 0.18em; color: #fff; }
+.footer-logo-sub { font-size: 9px; color: var(--muted); margin-top: 1px; }
+.footer-tagline { font-size: 13px; color: var(--muted); margin: 15px 0 8px; }
+.footer-col-title { font-size: 9.5px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: #fff; margin-bottom: 15px; }
+.footer-links { display: flex; flex-direction: column; gap: 9px; }
+.footer-links a { font-size: 12.5px; color: var(--muted); transition: color 0.25s; }
+.footer-links a:hover { color: var(--blue); }
+.footer-contacts { display: flex; flex-direction: column; gap: 8px; }
+.footer-contacts a, .footer-contacts p { font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+.footer-contacts a:hover { color: var(--blue); }
+.f-legal { display: flex; flex-direction: column; gap: 7px; }
+.f-legal p { font-size: 11px; color: var(--muted); }
+.f-key { font-size: 8.5px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--faint); margin-right: 5px; }
+.f-active { color: #4ade80; }
+.footer-bottom { display: flex; justify-content: space-between; align-items: center; padding-top: 32px; flex-wrap: wrap; gap: 8px; }
+.footer-bottom p { font-size: 11.5px; color: var(--muted); }
+
+/* ===== REVEAL ===== */
+.reveal, .reveal-l, .reveal-r { opacity: 0; transition: opacity 0.8s var(--ease), transform 0.8s var(--ease); }
+.reveal { transform: translateY(28px); }
+.reveal-l { transform: translateX(-28px); }
+.reveal-r { transform: translateX(28px); }
+.reveal.on, .reveal-l.on, .reveal-r.on { opacity: 1; transform: none; }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1020px) {
+  #navbar { padding: 0 28px; }
+  .nav-links { gap: 22px; }
+}
+@media (max-width: 860px) {
+  .nav-links { display: none; }
+  .nav-hamburger { display: flex; }
+  #navbar { padding: 0 24px; }
+  .hero-content { padding: 0 24px; }
+  .wrap { padding: 0 24px; }
+  .section { padding: 80px 0; }
+  .section-dark { padding: 80px 24px; }
+  .statsbar { padding: 44px 24px; }
+  .two-col, .why-top, .contact-grid, .founders-grid, .grid-2 { grid-template-columns: 1fr; }
+  .grid-3 { grid-template-columns: 1fr 1fr; }
+  .grid-4 { grid-template-columns: 1fr 1fr; }
+  .statsbar-inner { grid-template-columns: repeat(3, 1fr); }
+  .stat { border-right: none; padding-bottom: 16px; }
+  .footer-top { grid-template-columns: 1fr 1fr; gap: 26px; }
+  footer { padding: 48px 24px 28px; }
+}
+@media (max-width: 560px) {
+  .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  .footer-top { grid-template-columns: 1fr; }
+  .statsbar-inner { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== NAV ===== -->
+<nav id="navbar">
+  <div class="nav-logo">
+    <svg width="32" height="32" viewBox="0 0 36 36" fill="none">
+      <rect width="36" height="36" rx="9" fill="#38bdf8" fill-opacity="0.1"/>
+      <circle cx="18" cy="18" r="3" fill="#38bdf8"/>
+      <line x1="18" y1="6" x2="18" y2="30" stroke="#38bdf8" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="6" y1="18" x2="30" y2="18" stroke="#38bdf8" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="11" y1="11" x2="25" y2="25" stroke="#38bdf8" stroke-width="1" stroke-linecap="round" opacity="0.4"/>
+      <line x1="25" y1="11" x2="11" y2="25" stroke="#38bdf8" stroke-width="1" stroke-linecap="round" opacity="0.4"/>
+    </svg>
+    <div>
+      <div class="nav-logo-name">FIRDOOS</div>
+      <div class="nav-logo-sub">Cold Storage Pvt. Ltd.</div>
+    </div>
+  </div>
+
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#facilities">Facilities</a>
+    <a href="#founders">Founders</a>
+    <a href="#locations">Locations</a>
+  </div>
+
+  <div class="nav-right">
+    <a href="#contact" class="nav-cta">Contact Us</a>
+    <div class="nav-hamburger" onclick="toggleNav()" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<div id="mobileNav" style="display:none">
+  <a href="#about" onclick="closeNav()">About</a>
+  <a href="#services" onclick="closeNav()">Services</a>
+  <a href="#facilities" onclick="closeNav()">Facilities</a>
+  <a href="#founders" onclick="closeNav()">Founders</a>
+  <a href="#locations" onclick="closeNav()">Locations</a>
+  <a href="#contact" onclick="closeNav()">Contact Us</a>
+</div>
+
+<!-- ===== HERO ===== -->
+<section id="hero">
+  <canvas id="threeCanvas"></canvas>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-pill" id="hPill">
+      <span class="pill-dot"></span>
+      Srinagar &amp; Shopian &nbsp;&middot;&nbsp; Est. 2018
+    </div>
+    <h1 class="hero-h1" id="hH1">Kashmir's<br/><em>Cold Chain</em><br/>Guardian</h1>
+    <div class="hero-urdu" id="hUrdu">
+      <span class="hero-urdu-main">محفوظ &middot; تازہ &middot; قابل اعتماد</span>
+      <span class="hero-urdu-sub">Safe &middot; Fresh &middot; Trustworthy</span>
+    </div>
+    <p class="hero-sub" id="hSub">Trusted by apple growers across the valley. Precision temperature control, reliable preservation — from harvest to market.</p>
+    <div class="hero-btns" id="hBtns">
+      <a href="#contact" class="btn-primary">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.72A2 2 0 012 .99h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        Get in Touch
+      </a>
+      <a href="#services" class="btn-ghost">Our Services &darr;</a>
+    </div>
+  </div>
+  <div class="hero-scroll" id="hScroll"><div class="scroll-line"></div><span>Scroll</span></div>
+</section>
+
+<!-- ===== STATS ===== -->
+<div class="statsbar">
+  <div class="statsbar-inner">
+    <div class="stat reveal">
+      <div class="stat-top"><span class="stat-num" data-target="2018">0</span></div>
+      <div class="stat-label">Established</div>
+    </div>
+    <div class="stat reveal">
+      <div class="stat-top"><span class="stat-num" data-target="2">0</span><span class="stat-unit">Loc</span></div>
+      <div class="stat-label">Srinagar &amp; Shopian</div>
+    </div>
+    <div class="stat reveal">
+      <div class="stat-top"><span class="stat-num" data-target="7">0</span><span class="stat-unit">+ Yrs</span></div>
+      <div class="stat-label">Serving Kashmir</div>
+    </div>
+    <div class="stat reveal">
+      <div class="stat-top"><span class="stat-num" data-target="5">0</span><span class="stat-unit">Star</span></div>
+      <div class="stat-label">Google Rating</div>
+    </div>
+    <div class="stat reveal">
+      <div class="stat-top"><span class="stat-num" data-target="3">0</span><span class="stat-unit">Cr</span></div>
+      <div class="stat-label">Authorised Capital</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ABOUT ===== -->
+<section id="about">
+  <div class="wrap"><div class="section">
+    <div class="two-col">
+      <div>
+        <p class="lbl reveal-l">Who We Are</p>
+        <h2 class="h2 reveal-l">Kashmir's Cold Chain,<br/>Built on Trust</h2>
+        <p class="body-p reveal-l">Founded in September 2018, Firdoos Cold Storage Private Limited was established with a single mission — to protect the livelihood of Kashmir's apple growers by providing world-class cold storage solutions right in the heart of the valley.</p>
+        <p class="body-p reveal-l">From our registered office on Residency Road, Srinagar, to our operations in Shopian — the apple capital of Kashmir — we have built a reputation for reliability, precision, and trust.</p>
+        <div class="pull-quote reveal-l">
+          <p class="pull-quote-text">"Firdoos — a name that means paradise. A promise we keep every harvest season."</p>
+          <div class="urdu-block">
+            <span class="urdu-main">فردوس — جنت کا باغ</span>
+            <span class="urdu-tr">Firdoos — Garden of Paradise</span>
+          </div>
+        </div>
+        <div class="chips reveal-l">
+          <span class="chip"><span class="chip-dot"></span>GST Verified</span>
+          <span class="chip"><span class="chip-dot"></span>MCA Registered</span>
+          <span class="chip"><span class="chip-dot"></span>5.0 Google Rating</span>
+          <span class="chip"><span class="chip-dot"></span>Active Since 2018</span>
+        </div>
+      </div>
+      <div class="info-card reveal-r">
+        <div class="info-head"><p class="info-head-txt">Company Information</p></div>
+        <div class="info-row"><span class="info-k">Founded</span><span class="info-v">19 September 2018</span></div>
+        <div class="info-row"><span class="info-k">CIN</span><span class="info-v">U74999JK2018PTC010612</span></div>
+        <div class="info-row"><span class="info-k">GST No.</span><span class="info-v">01AADCF5003E1ZJ</span></div>
+        <div class="info-row"><span class="info-k">Type</span><span class="info-v">Private Limited</span></div>
+        <div class="info-row"><span class="info-k">Capital</span><span class="info-v">&#8377;3,00,00,000</span></div>
+        <div class="info-row"><span class="info-k">GST Score</span><span class="info-v">957 / 1000 &mdash; Excellent</span></div>
+        <div class="info-row"><span class="info-k">ROC</span><span class="info-v">Jammu</span></div>
+        <div class="info-row"><span class="info-k">Status</span><span class="info-v info-active"><span class="active-dot"></span>Active</span></div>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<!-- ===== SERVICES ===== -->
+<div class="section-dark" id="services">
+  <div class="wrap">
+    <p class="lbl reveal">What We Offer</p>
+    <h2 class="h2 reveal">Cold Storage Solutions<br/>Built for the Valley</h2>
+    <p class="intro reveal">Every service designed around Kashmir's apple growers — from harvest day to market day.</p>
+    <div class="grid-3">
+      <div class="svc-card reveal">
+        <span class="svc-num">01</span>
+        <h3 class="svc-title">Temperature-Controlled Storage</h3>
+        <p class="svc-desc">Precision cold rooms at 0&deg;C&ndash;4&deg;C for extended preservation without quality loss.</p>
+        <ul class="svc-list"><li>0&deg;C to 4&deg;C controlled environment</li><li>Consistent humidity regulation</li><li>24/7 temperature monitoring</li></ul>
+      </div>
+      <div class="svc-card reveal">
+        <span class="svc-num">02</span>
+        <h3 class="svc-title">Seasonal Storage Plans</h3>
+        <p class="svc-desc">Flexible short-term and long-term rental plans tailored to the apple harvest season.</p>
+        <ul class="svc-list"><li>Short-term &amp; long-term rentals</li><li>Harvest season packages</li><li>Flexible booking options</li></ul>
+      </div>
+      <div class="svc-card reveal">
+        <span class="svc-num">03</span>
+        <h3 class="svc-title">Inventory Management</h3>
+        <p class="svc-desc">Track stored produce with lot-wise stock management and market release planning.</p>
+        <ul class="svc-list"><li>Lot-wise stock tracking</li><li>In &amp; out records</li><li>Market timing advisory</li></ul>
+      </div>
+      <div class="svc-card reveal">
+        <span class="svc-num">04</span>
+        <h3 class="svc-title">Dual Location Access</h3>
+        <p class="svc-desc">Facilities in Srinagar and Shopian — always close to where your harvest is grown.</p>
+        <ul class="svc-list"><li>Srinagar &mdash; Residency Road HQ</li><li>Shopian &mdash; Apple belt operations</li><li>Easy orchard-side access</li></ul>
+      </div>
+      <div class="svc-card reveal">
+        <span class="svc-num">05</span>
+        <h3 class="svc-title">Secure Facility</h3>
+        <p class="svc-desc">Fully secured, professionally managed storage with round-the-clock security.</p>
+        <ul class="svc-list"><li>24/7 on-site security</li><li>Professional staff</li><li>Safe handling protocols</li></ul>
+      </div>
+      <div class="svc-card svc-card-red reveal">
+        <span class="svc-num">06</span>
+        <h3 class="svc-title">Apple Grower Focused</h3>
+        <p class="svc-desc">Built for the valley's apple community — grower-first pricing, harvest-aligned schedules.</p>
+        <ul class="svc-list"><li>Grower-first pricing</li><li>Harvest-aligned schedules</li><li>Local expertise &amp; support</li></ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== FACILITIES ===== -->
+<section id="facilities">
+  <div class="wrap"><div class="section">
+    <p class="lbl reveal">Our Infrastructure</p>
+    <h2 class="h2 reveal">Built for Preservation.<br/>Engineered for Reliability.</h2>
+    <p class="intro reveal">Industrial-grade cold storage infrastructure meeting the highest standards of agricultural preservation.</p>
+    <div class="two-col">
+      <div class="fac-specs">
+        <div class="fac-spec reveal-l">
+          <div class="fac-spec-icon"><svg viewBox="0 0 24 24"><path d="M14 14.76V3.5a2.5 2.5 0 00-5 0v11.26a4.5 4.5 0 105 0z"/></svg></div>
+          <div><p class="fac-spec-label">Temperature Range</p><p class="fac-spec-val">0&deg;C &mdash; 4&deg;C</p><p class="fac-spec-desc">Optimal for apple preservation — maintains crispness and prevents early ripening.</p></div>
+        </div>
+        <div class="fac-spec reveal-l">
+          <div class="fac-spec-icon"><svg viewBox="0 0 24 24"><path d="M12 2.69l5.66 5.66a8 8 0 11-11.31 0z"/></svg></div>
+          <div><p class="fac-spec-label">Humidity Control</p><p class="fac-spec-val">90% &mdash; 95% RH</p><p class="fac-spec-desc">Prevents dehydration and weight loss, ensuring peak condition at market.</p></div>
+        </div>
+        <div class="fac-spec reveal-l">
+          <div class="fac-spec-icon"><svg viewBox="0 0 24 24"><polyline points="13 2 13 9 20 9"/><path d="M3 12l5-5 4 4 5-5"/></svg></div>
+          <div><p class="fac-spec-label">Power Backup</p><p class="fac-spec-val">24/7 Uninterrupted</p><p class="fac-spec-desc">Full generator backup — temperature consistency never compromised.</p></div>
+        </div>
+        <div class="fac-spec reveal-l">
+          <div class="fac-spec-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></div>
+          <div><p class="fac-spec-label">Storage Chambers</p><p class="fac-spec-val">Multiple Cold Rooms</p><p class="fac-spec-desc">Separate chambers per grower — dedicated space, no cross-contamination.</p></div>
+        </div>
+      </div>
+      <div class="fac-items reveal-r">
+        <div class="fac-item"><div class="fac-num">01</div><div><p class="fac-item-title">Prefabricated Cold Rooms</p><p class="fac-item-desc">Industrial-grade insulated panels maintaining temperature efficiency even in Kashmir's extreme winters.</p></div></div>
+        <div class="fac-item"><div class="fac-num">02</div><div><p class="fac-item-title">Modern Refrigeration</p><p class="fac-item-desc">High-performance units with automated controls maintaining precise temperature bands around the clock.</p></div></div>
+        <div class="fac-item"><div class="fac-num">03</div><div><p class="fac-item-title">Strategic Locations</p><p class="fac-item-desc">Srinagar on Residency Road. Shopian within Kashmir's primary apple growing belt.</p></div></div>
+        <div class="fac-item"><div class="fac-num">04</div><div><p class="fac-item-title">Sanitary Standards</p><p class="fac-item-desc">Regular sanitation protocols ensuring produce safety and full food storage compliance.</p></div></div>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<!-- ===== WHY US ===== -->
+<div class="section-dark" id="whyus">
+  <div class="wrap">
+    <p class="lbl reveal">Why Choose Firdoos</p>
+    <h2 class="h2 reveal">The Valley Trusts Us.<br/>Here's Why.</h2>
+    <p class="intro reveal">From harvest day to market day — we stand beside Kashmir's apple growers every step of the way.</p>
+    <div class="why-top">
+      <div class="why-card reveal-l">
+        <h3 class="why-card-title">Your harvest is our responsibility — not just storage.</h3>
+        <p class="why-card-body">At Firdoos, we don't just rent space — we take ownership of your produce's journey. Every cold room, every temperature reading, every power backup exists because your livelihood depends on it. Serving growers across Srinagar and Shopian since 2018.</p>
+        <div class="urdu-block">
+          <span class="urdu-main">آپ کی فصل، ہماری ذمہ داری</span>
+          <span class="urdu-tr">Your harvest, our responsibility</span>
+        </div>
+      </div>
+      <div class="why-stats reveal-r">
+        <div class="wstat">
+          <div class="wstat-icon"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div><p class="wstat-val">2 Locations</p><p class="wstat-lbl">Across Kashmir's apple belt</p></div>
+        </div>
+        <div class="wstat">
+          <div class="wstat-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+          <div><p class="wstat-val">Open till 11:30 PM</p><p class="wstat-lbl">Because harvest doesn't wait</p></div>
+        </div>
+        <div class="wstat">
+          <div class="wstat-icon"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+          <div><p class="wstat-val">5.0 Google Rating</p><p class="wstat-lbl">Rated by growers</p></div>
+        </div>
+        <div class="wstat">
+          <div class="wstat-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+          <div><p class="wstat-val">Established 2018</p><p class="wstat-lbl">7+ years of trusted service</p></div>
+        </div>
+        <div class="wstat">
+          <div class="wstat-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div>
+          <div><p class="wstat-val">&#8377;3 Crore Capital</p><p class="wstat-lbl">Financially strong &amp; stable</p></div>
+        </div>
+        <div class="wstat">
+          <div class="wstat-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <div><p class="wstat-val">GST Score 957/1000</p><p class="wstat-lbl">Verified &amp; compliant</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="grid-4">
+      <div class="ben reveal">
+        <div class="ben-icon"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg></div>
+        <h3 class="ben-title">Valley-Born Expertise</h3>
+        <p class="ben-desc">We understand Kashmir's apple cycle — harvest windows, market timings, grower pressures.</p>
+      </div>
+      <div class="ben reveal">
+        <div class="ben-icon"><svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+        <h3 class="ben-title">Zero Downtime</h3>
+        <p class="ben-desc">24/7 power backup ensures your cold rooms never warm up — no matter what.</p>
+      </div>
+      <div class="ben reveal">
+        <div class="ben-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></div>
+        <h3 class="ben-title">Grower-First Pricing</h3>
+        <p class="ben-desc">Transparent, fair rental rates. No hidden charges, no complicated contracts.</p>
+      </div>
+      <div class="ben reveal">
+        <div class="ben-icon"><svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div>
+        <h3 class="ben-title">Maximise Market Value</h3>
+        <p class="ben-desc">Store and release when prices peak. Choose when to sell — not when forced to.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== FOUNDERS ===== -->
+<section id="founders">
+  <div class="wrap"><div class="section">
+    <p class="lbl reveal">Leadership</p>
+    <h2 class="h2 reveal">The Founders Behind Firdoos</h2>
+    <p class="intro reveal">Three visionary leaders who built a cold chain infrastructure to protect Kashmir's most vital crop.</p>
+    <div class="founders-grid">
+      <div class="founder-card reveal">
+        <div class="founder-av av-a">KS</div>
+        <h3 class="founder-name">Khan Shabir Ahmad</h3>
+        <p class="founder-role">Co-Founder &amp; Director</p>
+        <div class="founder-divider"></div>
+        <p class="founder-bio">A key architect of Firdoos Cold Storage, Khan Shabir Ahmad brings deep knowledge of Kashmir's agricultural ecosystem. His vision of a reliable cold chain for apple growers laid the foundation of the company in 2018.</p>
+        <div class="founder-badge">Director &mdash; Active Since 2018</div>
+      </div>
+      <div class="founder-card reveal">
+        <div class="founder-av av-b">AH</div>
+        <h3 class="founder-name">Ashaq Hussain Shangloo</h3>
+        <p class="founder-role">Co-Founder &amp; Director</p>
+        <div class="founder-divider"></div>
+        <p class="founder-bio">A driving force behind Firdoos's operational strength and community outreach. His leadership established the company's reputation across Srinagar's business and agricultural circles.</p>
+        <div class="founder-badge">Director &mdash; Active Since 2018</div>
+      </div>
+      <div class="founder-card reveal">
+        <div class="founder-av av-c">FK</div>
+        <h3 class="founder-name">Farooq Ahmed Khan</h3>
+        <p class="founder-role">Co-Founder &amp; Director</p>
+        <div class="founder-divider"></div>
+        <p class="founder-bio">Contributes strategic direction and business acumen to Firdoos. His understanding of Kashmir's trade landscape has shaped the company's growth into a trusted regional brand.</p>
+        <div class="founder-badge">Director &mdash; Active Since 2018</div>
+      </div>
+    </div>
+    <div class="quote-block reveal">
+      <p class="quote-text">"We built Firdoos because Kashmir's apple growers deserved better &mdash; a cold storage they could trust with their harvest, their income, and their future."</p>
+      <p class="quote-attr">&mdash; The Founding Directors, Firdoos Cold Storage Private Limited</p>
+      <div class="quote-urdu">
+        <span class="urdu-main">فردوس — خدمت، اعتماد، معیار</span>
+        <span class="urdu-tr">Service, Trust, Excellence</span>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<!-- ===== LOCATIONS ===== -->
+<div class="section-dark" id="locations">
+  <div class="wrap">
+    <p class="lbl reveal">Where We Are</p>
+    <h2 class="h2 reveal">Two Locations.<br/>One Standard of Excellence.</h2>
+    <p class="intro reveal">Strategically placed across Kashmir's apple growing heartland — always within reach.</p>
+    <div class="grid-2">
+      <div class="loc-card reveal-l">
+        <div class="loc-head">
+          <div class="loc-badge"><span class="loc-badge-dot"></span>Headquarters</div>
+          <p class="loc-city">Srinagar</p>
+          <p class="loc-region">Jammu &amp; Kashmir</p>
+        </div>
+        <div class="loc-body">
+          <div class="loc-row">
+            <div class="loc-row-icon"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+            <p class="loc-row-text">03, First Floor, SBI Lane, Residency Road, Sheikh Bagh, Srinagar &mdash; 190001</p>
+          </div>
+          <div class="loc-row">
+            <div class="loc-row-icon"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.72A2 2 0 012 .99h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></div>
+            <div class="loc-row-text"><a href="tel:+918899280971">088992 80971</a><a href="tel:+919419007681">9419007681</a></div>
+          </div>
+          <div class="loc-row">
+            <div class="loc-row-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+            <p class="loc-row-text">Open Daily &middot; Closes 11:30 PM</p>
+          </div>
+        </div>
+        <a href="https://maps.google.com/?q=SBI+Lane+Residency+Road+Srinagar" target="_blank" rel="noopener" class="loc-map-btn">
+          <svg viewBox="0 0 24 24"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg>
+          Open in Maps
+        </a>
+      </div>
+      <div class="loc-card reveal-r">
+        <div class="loc-head">
+          <div class="loc-badge loc-badge-red"><span class="loc-badge-dot loc-badge-dot-red"></span>Apple Belt Operations</div>
+          <p class="loc-city">Shopian</p>
+          <p class="loc-region">Jammu &amp; Kashmir</p>
+        </div>
+        <div class="loc-body">
+          <div class="loc-row">
+            <div class="loc-row-icon"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+            <p class="loc-row-text">Shopian, J&amp;K &mdash; Apple Capital of Kashmir</p>
+          </div>
+          <div class="loc-row">
+            <div class="loc-row-icon"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.72A2 2 0 012 .99h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></div>
+            <div class="loc-row-text"><a href="tel:+917065195077">7065195077</a></div>
+          </div>
+          <div class="loc-row">
+            <div class="loc-row-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+            <p class="loc-row-text">Primary hub serving growers across southern Kashmir's orchards</p>
+          </div>
+        </div>
+        <a href="https://maps.google.com/?q=Shopian+Jammu+Kashmir" target="_blank" rel="noopener" class="loc-map-btn">
+          <svg viewBox="0 0 24 24"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg>
+          Open in Maps
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CONTACT ===== -->
+<section id="contact">
+  <div class="wrap"><div class="section">
+    <div class="contact-grid">
+      <div>
+        <p class="lbl reveal-l">Get In Touch</p>
+        <h2 class="h2 reveal-l">Ready to Store<br/>Your Harvest?</h2>
+        <p class="intro reveal-l" style="margin-bottom:0">Reach out and our team will find the right storage plan for your needs.</p>
+        <div class="c-methods reveal-l">
+          <a href="tel:+918899280971" class="c-method">
+            <div class="c-method-icon"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.72A2 2 0 012 .99h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></div>
+            <div><p class="c-method-lbl">Main Line</p><p class="c-method-val">088992 80971</p></div>
+          </a>
+          <a href="tel:+919419007681" class="c-method">
+            <div class="c-method-icon"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></div>
+            <div><p class="c-method-lbl">Alternate</p><p class="c-method-val">9419007681</p></div>
+          </a>
+          <a href="tel:+917065195077" class="c-method">
+            <div class="c-method-icon"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></div>
+            <div><p class="c-method-lbl">Shopian Branch</p><p class="c-method-val">7065195077</p></div>
+          </a>
+          <div class="c-method">
+            <div class="c-method-icon"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+            <div><p class="c-method-lbl">Headquarters</p><p class="c-method-val">SBI Lane, Residency Road, Srinagar</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="form-wrap reveal-r">
+        <form id="contactForm">
+          <div class="fg"><label>Full Name</label><input type="text" placeholder="Your full name" required/></div>
+          <div class="fg"><label>Phone Number</label><input type="tel" placeholder="Your contact number" required/></div>
+          <div class="fg"><label>Your Location</label><input type="text" placeholder="Village / Town / District"/></div>
+          <div class="fg"><label>Storage Requirement</label>
+            <select>
+              <option value="">Select duration</option>
+              <option>Short-term (1&ndash;3 months)</option>
+              <option>Medium-term (3&ndash;6 months)</option>
+              <option>Long-term (6+ months)</option>
+              <option>Full Season</option>
+            </select>
+          </div>
+          <div class="fg"><label>Message</label><textarea placeholder="Tell us about your storage needs, quantity, preferred location..."></textarea></div>
+          <button type="submit" class="form-btn" id="formBtn">Send Enquiry &rarr;</button>
+        </form>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div style="display:flex;align-items:center;gap:9px;margin-bottom:5px">
+          <svg width="28" height="28" viewBox="0 0 36 36" fill="none"><rect width="36" height="36" rx="9" fill="#38bdf8" fill-opacity="0.1"/><circle cx="18" cy="18" r="3" fill="#38bdf8"/><line x1="18" y1="6" x2="18" y2="30" stroke="#38bdf8" stroke-width="1.5" stroke-linecap="round"/><line x1="6" y1="18" x2="30" y2="18" stroke="#38bdf8" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <div>
+            <div class="footer-logo-name">FIRDOOS</div>
+            <div class="footer-logo-sub">Cold Storage Private Limited</div>
+          </div>
+        </div>
+        <p class="footer-tagline">Keeping Kashmir's Harvest Alive</p>
+        <div class="urdu-block">
+          <span class="urdu-main">محفوظ &middot; تازہ &middot; قابل اعتماد</span>
+          <span class="urdu-tr">Safe &middot; Fresh &middot; Trustworthy</span>
+        </div>
+      </div>
+      <div>
+        <p class="footer-col-title">Quick Links</p>
+        <div class="footer-links">
+          <a href="#about">About Us</a><a href="#services">Services</a>
+          <a href="#facilities">Facilities</a><a href="#founders">Founders</a>
+          <a href="#locations">Locations</a><a href="#contact">Contact</a>
+        </div>
+      </div>
+      <div>
+        <p class="footer-col-title">Contact</p>
+        <div class="footer-contacts">
+          <a href="tel:+918899280971">088992 80971</a>
+          <a href="tel:+919419007681">9419007681</a>
+          <a href="tel:+917065195077">7065195077 (Shopian)</a>
+          <p>SBI Lane, Residency Road<br/>Srinagar, J&amp;K &mdash; 190001</p>
+        </div>
+      </div>
+      <div>
+        <p class="footer-col-title">Company Info</p>
+        <div class="f-legal">
+          <p><span class="f-key">CIN</span>U74999JK2018PTC010612</p>
+          <p><span class="f-key">GST</span>01AADCF5003E1ZJ</p>
+          <p><span class="f-key">ROC</span>Jammu</p>
+          <p><span class="f-key">Est.</span>19 September 2018</p>
+          <p><span class="f-key">Status</span><span class="f-active">&#9679; Active</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Firdoos Cold Storage Private Limited. All rights reserved.</p>
+      <p>Srinagar &nbsp;&middot;&nbsp; Shopian &nbsp;&middot;&nbsp; Jammu &amp; Kashmir</p>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+// THREE.JS SCENE
+(function(){
+  const canvas = document.getElementById("threeCanvas");
+  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.setSize(innerWidth, innerHeight);
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(60, innerWidth / innerHeight, 0.1, 100);
+  camera.position.set(0, 0, 5);
+
+  const ico = new THREE.IcosahedronGeometry(1.7, 1);
+  const mesh = new THREE.LineSegments(
+    new THREE.EdgesGeometry(ico),
+    new THREE.LineBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.14 })
+  );
+  mesh.position.set(3.5, 0, -1);
+  scene.add(mesh);
+
+  const ico2 = new THREE.IcosahedronGeometry(0.82, 0);
+  const mesh2 = new THREE.LineSegments(
+    new THREE.EdgesGeometry(ico2),
+    new THREE.LineBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.06 })
+  );
+  mesh2.position.set(3.5, 0, -1);
+  scene.add(mesh2);
+
+  const count = 280;
+  const pos = new Float32Array(count * 3);
+  for (let i = 0; i < count; i++) {
+    pos[i*3] = (Math.random() - 0.5) * 18;
+    pos[i*3+1] = (Math.random() - 0.5) * 12;
+    pos[i*3+2] = (Math.random() - 0.5) * 8;
+  }
+  const pGeo = new THREE.BufferGeometry();
+  pGeo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+  scene.add(new THREE.Points(pGeo, new THREE.PointsMaterial({ color: 0x38bdf8, size: 0.028, transparent: true, opacity: 0.45, sizeAttenuation: true })));
+
+  let mx = 0, my = 0, t = 0;
+  window.addEventListener("mousemove", e => {
+    mx = (e.clientX / innerWidth - 0.5) * 0.65;
+    my = (e.clientY / innerHeight - 0.5) * 0.45;
+  });
+
+  const pts = pGeo.attributes.position.array;
+  (function loop() {
+    requestAnimationFrame(loop);
+    t += 0.005;
+    mesh.rotation.x = t * 0.38 + my * 0.28;
+    mesh.rotation.y = t * 0.55 + mx * 0.38;
+    mesh2.rotation.x = -t * 0.28;
+    mesh2.rotation.y = -t * 0.48;
+    for (let i = 0; i < count; i++) {
+      pts[i*3+1] -= 0.0038;
+      if (pts[i*3+1] < -6) pts[i*3+1] = 6;
+    }
+    pGeo.attributes.position.needsUpdate = true;
+    renderer.render(scene, camera);
+  })();
+
+  window.addEventListener("resize", () => {
+    camera.aspect = innerWidth / innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(innerWidth, innerHeight);
+  });
+})();
+
+// HERO ENTRANCE
+window.addEventListener("load", () => {
+  const E = "cubic-bezier(0.16,1,0.3,1)";
+  function show(id, delay) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    setTimeout(() => {
+      el.style.transition = `opacity .9s ${E}, transform .9s ${E}`;
+      el.style.opacity = "1";
+      el.style.transform = "none";
+    }, delay);
+  }
+  show("hPill", 100); show("hH1", 300); show("hUrdu", 500); show("hSub", 640); show("hBtns", 780);
+  setTimeout(() => { const s = document.getElementById("hScroll"); if (s) s.style.opacity = "0.5"; }, 1300);
+});
+
+// NAVBAR SCROLL
+window.addEventListener("scroll", () => {
+  document.getElementById("navbar").classList.toggle("scrolled", scrollY > 50);
+});
+
+// MOBILE NAV
+function toggleNav() { document.getElementById("mobileNav").classList.toggle("open"); }
+function closeNav() { document.getElementById("mobileNav").classList.remove("open"); }
+
+// SCROLL REVEAL
+const revealObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add("on"); });
+}, { threshold: 0.1, rootMargin: "0px 0px -48px 0px" });
+document.querySelectorAll(".reveal, .reveal-l, .reveal-r").forEach(el => revealObs.observe(el));
+
+// COUNTER ANIMATION
+const countObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target;
+    const target = +el.dataset.target;
+    const steps = 60;
+    const inc = target / steps;
+    let cur = 0;
+    const timer = setInterval(() => {
+      cur = Math.min(cur + inc, target);
+      el.textContent = Math.floor(cur);
+      if (cur >= target) clearInterval(timer);
+    }, 1800 / steps);
+    countObs.unobserve(el);
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll(".stat-num").forEach(el => countObs.observe(el));
+
+// CONTACT FORM
+document.getElementById("contactForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+  const btn = document.getElementById("formBtn");
+  btn.textContent = "Enquiry Sent ✓";
+  btn.style.background = "#4ade80";
+  btn.disabled = true;
+  setTimeout(() => {
+    btn.textContent = "Send Enquiry →";
+    btn.style.background = "";
+    btn.disabled = false;
+    this.reset();
+  }, 3000);
+});
+</script>
+</body>
+</html>
